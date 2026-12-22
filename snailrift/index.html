@@ -53,6 +53,29 @@
   .social a { display:inline-flex; align-items:center; gap:8px; padding:12px 18px; border-radius:14px; background:var(--card); border:1px solid var(--line); color:var(--text); text-decoration:none; font-weight:800; }
   .social a:hover { border-color:var(--cyan); }
   .social svg { width:20px; height:20px; fill:currentColor; }
+  .cta { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:14px; }
+  .btn { display:inline-block; border:0; border-radius:14px; padding:15px 26px; background:var(--yellow); color:#2a1250; font:800 18px/1.2 "Nunito", system-ui, sans-serif; text-decoration:none; cursor:pointer; }
+  .btn:hover { background:#ffd968; }
+  .btn:disabled { opacity:.6; cursor:default; }
+  .btn:focus-visible, .lang button:focus-visible, .join input:focus-visible { outline:3px solid var(--cyan); outline-offset:2px; }
+  .join { max-width:760px; margin:0 auto; background:var(--bg2); border:1px solid var(--line); border-radius:22px; padding:30px; }
+  .join h2 { margin-bottom:10px; }
+  .join .intro { text-align:center; color:var(--muted); margin:0 auto 22px; max-width:560px; }
+  .lang { display:flex; justify-content:center; gap:6px; margin-bottom:18px; }
+  .lang button { min-height:44px; padding:0 18px; border-radius:999px; border:1px solid var(--line); background:none; color:var(--muted); font:700 15px "Nunito", system-ui, sans-serif; cursor:pointer; }
+  .lang button[aria-pressed="true"] { background:#ffffff1f; color:var(--text); }
+  .steps { margin:0 0 24px; padding-inline-start:24px; }
+  .steps li { margin-bottom:8px; }
+  .steps li::marker { color:var(--yellow); font-weight:800; }
+  .join label { display:block; font-weight:800; margin-bottom:8px; }
+  .row { display:flex; gap:10px; }
+  .row input { flex:1; min-width:0; padding:14px 16px; border-radius:14px; border:1px solid #ffffff55; background:var(--bg); color:var(--text); font:17px "Nunito", system-ui, sans-serif; }
+  .row input::placeholder { color:#a99bcb; }
+  .join .err { color:#ffb3b3; font-weight:700; margin:10px 0 0; }
+  .join .ok { text-align:center; font-size:19px; font-weight:800; color:#a9ffd0; margin:0; }
+  .join .fine { color:var(--muted); font-size:14px; margin:14px 0 0; }
+  @media (max-width:560px){ .join { padding:24px 18px; } .row { flex-direction:column; } }
+  [hidden] { display:none !important; }
   footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; text-align:center; }
   footer a { color:var(--muted); margin:0 10px; }
 </style>
@@ -61,17 +84,20 @@
 <div class="wrap">
   <nav>
     <a class="brand" href="#"><img src="assets/icon.jpg" alt="">SNAILRIFT</a>
-    <div class="links"><a href="#features">Features</a><a href="#screens">Gallery</a><a href="#follow">Follow</a></div>
+    <div class="links"><a href="#features">Features</a><a href="#screens">Gallery</a><a href="#test">Join the test</a><a href="#follow">Follow</a></div>
   </nav>
 
   <header class="hero">
     <img src="assets/hero.jpg" alt="SNAILRIFT – Space Snail Courier: a rocket-powered mail snail with twin shell blasters">
     <h1>The mail is late. The road is upside down.</h1>
     <p class="lead">SNAILRIFT is an arcade space runner. Steer a rocket-powered mail snail along tracks that loop, corkscrew and flip upside down, blast grumpy slugs and get every parcel to the post office.</p>
+    <div class="cta">
+    <a class="btn" href="#test">Join the closed test</a>
     <span class="badge" aria-label="Coming soon on Google Play">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.9-2.2c1.1-.6 1.1-1.8 0-2.4z"/><path fill="#ff3a44" d="M16.8 15.4 13.4 12 3.6 22.2c.4.2.9.2 1.4-.1z"/><path fill="#00f076" d="M16.8 8.6 5 1.9c-.5-.3-1-.3-1.4-.1L13.4 12z"/></svg>
       <span><small>COMING SOON ON</small>Google Play</span>
     </span>
+    </div>
   </header>
 
   <section id="features">
@@ -103,6 +129,26 @@
     <p class="ar">حلزون بريد بصاروخ على طرق فضائية ملتوية. فجّر البزّاقات ووصّل الطرود. قريبًا على Google Play.</p>
   </section>
 
+  <section id="test">
+    <div class="join" id="join" lang="en" dir="ltr">
+      <div class="lang"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="ar" aria-pressed="false" lang="ar">العربية</button></div>
+      <h2 data-t="title">Play it before everyone else</h2>
+      <p class="intro" data-t="intro">SNAILRIFT is in a closed test on Google Play. You need an Android phone, version 8 or later.</p>
+      <ol class="steps"><li data-t="s1">Leave the Gmail address you use on Google Play.</li><li data-t="s2">We add you as a tester and email you the install link.</li><li data-t="s3">Install the game, play, and tell us what you think. Please stay in the test for at least 14 days: Google requires it before we can launch.</li></ol>
+      <form id="join-form" novalidate>
+        <label for="email" data-t="label">Your Google Play email</label>
+        <div class="row">
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" maxlength="254" placeholder="you@gmail.com" required>
+          <button class="btn" type="submit" data-t="send">Join the test</button>
+        </div>
+        <p class="err" id="email-error" role="alert" hidden></p>
+        <p class="fine"><span data-t="note">We use your email only for this test.</span> <a href="privacy.html#test" data-t="policy">Privacy policy</a></p>
+      </form>
+      <p class="ok" id="join-ok" role="status" hidden></p>
+      <noscript><p class="fine">Turn on JavaScript to sign up.</p></noscript>
+    </div>
+  </section>
+
   <section id="follow">
     <h2>Follow the snail</h2>
     <div class="social">
@@ -118,5 +164,96 @@
     <div style="margin-top:8px"><a href="privacy.html">Privacy Policy</a><a href="delete-account.html">Delete account &amp; data</a></div>
   </footer>
 </div>
+<script>
+// Closed-test sign-up. The key is Supabase's public (anon) key: it can only add an email, never read the list.
+(function () {
+  var URL_ = "https://wbospxlzvsvcaehlfsvl.supabase.co/rest/v1/snailrift_beta_testers";
+  var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indib3NweGx6dnN2Y2FlaGxmc3ZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5NDkxMDQsImV4cCI6MjExMDUyNTEwNH0.2tRNMiW7IxgbrrZWAv2e5hmQgvN3g7m3SleFQ2wBLMY";
+  var T = {
+    "title": [
+        "Play it before everyone else",
+        "العبها قبل الكل"
+    ],
+    "intro": [
+        "SNAILRIFT is in a closed test on Google Play. You need an Android phone, version 8 or later.",
+        "SNAILRIFT في تجربة مغلقة على Google Play. محتاج موبايل أندرويد 8 أو أحدث."
+    ],
+    "s1": [
+        "Leave the Gmail address you use on Google Play.",
+        "اكتب إيميل Gmail اللي بتستخدمه على Google Play."
+    ],
+    "s2": [
+        "We add you as a tester and email you the install link.",
+        "هنضيفك كمختبِر ونبعتلك لينك التنزيل على الإيميل."
+    ],
+    "s3": [
+        "Install the game, play, and tell us what you think. Please stay in the test for at least 14 days: Google requires it before we can launch.",
+        "نزّل اللعبة والعب وقولّنا رأيك. ياريت تفضل في التجربة 14 يوم على الأقل، لأن جوجل بتطلب ده قبل ما ننزّل اللعبة للكل."
+    ],
+    "label": [
+        "Your Google Play email",
+        "إيميل Google Play بتاعك"
+    ],
+    "send": [
+        "Join the test",
+        "انضم للتجربة"
+    ],
+    "note": [
+        "We use your email only for this test.",
+        "بنستخدم إيميلك للتجربة دي بس."
+    ],
+    "policy": [
+        "Privacy policy",
+        "سياسة الخصوصية"
+    ],
+    "sending": [
+        "Sending…",
+        "جاري الإرسال…"
+    ],
+    "done": [
+        "You are on the list! We will email you the install link soon.",
+        "تم تسجيلك! هنبعتلك لينك التنزيل على الإيميل قريب."
+    ],
+    "bad": [
+        "Please enter a valid email address.",
+        "اكتب إيميل صحيح من فضلك."
+    ],
+    "failed": [
+        "Something went wrong. Please try again in a moment.",
+        "حصلت مشكلة. جرّب تاني بعد شوية."
+    ]
+};
+  var $ = function (id) { return document.getElementById(id); };
+  var box = $("join"), form = $("join-form"), input = $("email"), err = $("email-error"), ok = $("join-ok"), btn = form.querySelector("button");
+  var lang = "en", status = "idle";
+  function t(k) { return T[k][lang === "ar" ? 1 : 0]; }
+  function draw() {
+    box.lang = lang; box.dir = lang === "ar" ? "rtl" : "ltr";
+    box.querySelectorAll("[data-t]").forEach(function (n) { n.textContent = t(n.dataset.t); });
+    box.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === lang); });
+    var bad = status === "bad" || status === "failed";
+    err.hidden = !bad; err.textContent = bad ? t(status) : "";
+    input.setAttribute("aria-invalid", status === "bad");
+    if (bad) input.setAttribute("aria-describedby", "email-error"); else input.removeAttribute("aria-describedby");
+    btn.disabled = status === "sending"; if (btn.disabled) btn.textContent = t("sending");
+    form.hidden = status === "done"; ok.hidden = !form.hidden; ok.textContent = form.hidden ? t("done") : "";
+  }
+  function set(s) { status = s; draw(); }
+  box.querySelectorAll("[data-lang]").forEach(function (b) { b.addEventListener("click", function () { lang = b.dataset.lang; draw(); }); });
+  input.addEventListener("input", function () { if (status === "bad" || status === "failed") set("idle"); });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (status === "sending") return;
+    var email = input.value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { set("bad"); input.focus(); return; }
+    set("sending");
+    fetch(URL_, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify({ email: email, lang: lang }) })
+      .then(function (r) { set(r.ok || r.status === 409 ? "done" : "failed"); }) // 409: already on the list
+      .catch(function () { set("failed"); });
+  });
+  if (/^ar/i.test(navigator.language || "")) lang = "ar";
+  draw();
+})();
+</script>
 </body>
 </html>
