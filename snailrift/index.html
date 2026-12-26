@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SNAILRIFT – Space Snail Courier</title>
-<meta name="description" content="SNAILRIFT is an arcade space runner for mobile. Ride loops and corkscrews as a rocket mail snail, blast slugs and deliver the post. Coming soon on Google Play.">
+<meta name="description" content="SNAILRIFT is an arcade space runner for mobile. Ride loops and corkscrews as a rocket mail snail through four planets and forty stages, with a giant boss on every planet. Coming soon on Google Play.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SNAILRIFT – Space Snail Courier">
-<meta property="og:description" content="Ride loops and corkscrews as a rocket mail snail. Blast slugs, deliver the post! Coming soon on Google Play.">
+<meta property="og:description" content="Four planets, forty stages and a giant boss on every planet. Ride loops and corkscrews as a rocket mail snail. Coming soon on Google Play.">
 <meta property="og:image" content="https://devmohammedsaber.github.io/snailrift/assets/hero.jpg?v=2">
 <meta property="og:url" content="https://devmohammedsaber.github.io/snailrift/">
 <meta name="twitter:card" content="summary_large_image">
@@ -46,9 +46,11 @@
   .shots { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
   .shots img { width:100%; height:auto; border-radius:18px; border:1px solid var(--line); box-shadow:0 18px 40px #0007; }
   @media (max-width:760px){ .shots { grid-template-columns:repeat(2,1fr); } nav .links { display:none; } }
-  .worlds { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:22px; }
-  .world { padding:8px 16px; border-radius:999px; font-weight:800; }
-  .ar { direction:rtl; text-align:center; color:var(--muted); font-size:18px; margin-top:28px; }
+  .planets { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
+  .card.planet h3 { color:var(--c); }
+  .card .boss { margin-top:12px; color:var(--text); }
+  .fine-line { max-width:680px; margin:22px auto 0; text-align:center; color:var(--muted); }
+  .ar { direction:rtl; max-width:720px; margin-inline:auto; text-align:center; color:var(--muted); font-size:18px; margin-top:28px; }
   .social { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
   .social a { display:inline-flex; align-items:center; gap:8px; padding:12px 18px; border-radius:14px; background:var(--card); border:1px solid var(--line); color:var(--text); text-decoration:none; font-weight:800; }
   .social a:hover { border-color:var(--cyan); }
@@ -84,13 +86,13 @@
 <div class="wrap">
   <nav>
     <a class="brand" href="#"><img src="assets/icon.jpg?v=2" alt="">SNAILRIFT</a>
-    <div class="links"><a href="#features">Features</a><a href="#screens">Gallery</a><a href="#test">Join the test</a><a href="#follow">Follow</a></div>
+    <div class="links"><a href="#features">Features</a><a href="#planets">Planets</a><a href="#screens">Gallery</a><a href="#test">Join the test</a><a href="#follow">Follow</a></div>
   </nav>
 
   <header class="hero">
     <img src="assets/hero.jpg?v=2" alt="SNAILRIFT – Space Snail Courier: a mail snail with twin blasters races up a neon loop toward a crowned slug boss" width="2048" height="1000">
     <h1>The mail is late. The road is upside down.</h1>
-    <p class="lead">SNAILRIFT is an arcade space runner. Steer a rocket-powered mail snail along tracks that loop, corkscrew and flip upside down, blast grumpy slugs and get every parcel to the post office.</p>
+    <p class="lead">SNAILRIFT is an arcade space runner. Steer a rocket-powered mail snail along tracks that loop, corkscrew and flip upside down, blast grumpy slugs and beat the giant boss waiting at the end of each of four planets.</p>
     <div class="cta">
     <a class="btn" href="#test">Join the closed test</a>
     <span class="badge" aria-label="Coming soon on Google Play">
@@ -104,17 +106,23 @@
     <h2>What's inside</h2>
     <div class="grid">
       <div class="card"><h3>One-finger controls</h3><p>Slide left and right to steer. Hold to fire both shell blasters at once. Let go to stop.</p></div>
-      <div class="card"><h3>A road that never sits still</h3><p>Loops, corkscrews, barrel rolls, wall rides and thin bridges over empty space. The camera rolls with the road.</p></div>
-      <div class="card"><h3>Slugs with attitude</h3><p>Runner, Shooter, Tank and Rusher slugs, plus meteors falling from the sky. Keep your twin blasters hot.</p></div>
-      <div class="card"><h3>Power-ups</h3><p>Turbo rings, a Jet Pack, a golden shield bubble, weapon upgrades and the War Rocket transformation.</p></div>
-      <div class="card"><h3>Two ways to play</h3><p>Postal mode: hand-built routes with checkpoints and up to three stars. Challenge mode: an endless road, one life.</p></div>
-      <div class="card"><h3>Play Games support</h3><p>Optional sign-in for leaderboards, achievements and cloud save when you change phones.</p></div>
+      <div class="card"><h3>A road that never sits still</h3><p>Loops, corkscrews, wall rides and upside-down stretches high above the stars. The camera rolls with the road.</p></div>
+      <div class="card"><h3>Slugs with attitude</h3><p>Runners, shooters, tanks and rushers are all in your way, and meteors fall from the sky. Keep your twin blasters hot.</p></div>
+      <div class="card"><h3>Power-ups</h3><p>Turbo rings, a jet pack, shields, weapon upgrades and the War Rocket. Upgrade your snail with the parcels you collect.</p></div>
+      <div class="card"><h3>Two ways to play</h3><p>Postal: deliver the parcels and earn up to three stars on every stage. Challenge: an endless road that keeps getting faster, one life, and a new Daily Challenge every day.</p></div>
+      <div class="card"><h3>English or Arabic</h3><p>Play in either language. Sign in with Google Play Games, if you like, for leaderboards, achievements and cloud save.</p></div>
     </div>
-    <div class="worlds">
-      <span class="world" style="background:#ff4fa333;color:#ffb3d6">Neon Nebula</span>
-      <span class="world" style="background:#3cff9a2b;color:#a9ffd0">Aurora Belt</span>
-      <span class="world" style="background:#ff8a0033;color:#ffd0a0">Sunset Mesa</span>
+  </section>
+
+  <section id="planets">
+    <h2>Four planets, forty stages</h2>
+    <div class="planets">
+      <div class="card planet" style="--c:#ff8fd0"><h3>Neon Nebula</h3><p>A glowing city in the clouds.</p><p class="boss">Boss: <b>King Slug</b></p></div>
+      <div class="card planet" style="--c:#7dffc0"><h3>Aurora Belt</h3><p>Ice, crystals and northern lights.</p><p class="boss">Boss: <b>Frost Queen</b></p></div>
+      <div class="card planet" style="--c:#ffc07a"><h3>Sunset Mesa</h3><p>Desert canyons and sandstorms.</p><p class="boss">Boss: <b>Dune Titan</b></p></div>
+      <div class="card planet" style="--c:#ff8a70"><h3>Ember Reach</h3><p>Volcanoes, lava vents and burning roads.</p><p class="boss">Boss: <b>Magma Baron</b></p></div>
     </div>
+    <p class="fine-line">Ten stages on each planet, with a boss at the end. The first planet is ready as soon as you install; the others download inside the game.</p>
   </section>
 
   <section id="screens">
@@ -123,10 +131,10 @@
       <img src="assets/art-loop.jpg" alt="A giant loop rises ahead in Neon Nebula" width="900" height="1599" loading="lazy">
       <img src="assets/art-turbo.jpg" alt="Turbo rocket ride through the neon rings" width="900" height="1599" loading="lazy">
       <img src="assets/art-aurora.jpg" alt="The ice road of Aurora Belt" width="900" height="1599" loading="lazy">
-      <img src="assets/art-sunset.jpg" alt="Racing past the towers of Sunset Mesa" width="900" height="1599" loading="lazy">
+      <img src="assets/art-sunset.jpg" alt="Racing past glowing towers under a giant moon" width="900" height="1599" loading="lazy">
     </div>
     <p style="text-align:center;opacity:.65;font-size:14px;margin-top:14px">Promotional art made from in-game scenes.</p>
-    <p class="ar">حلزون بريد بصاروخ على طرق فضائية ملتوية. فجّر البزّاقات ووصّل الطرود. قريبًا على Google Play.</p>
+    <p class="ar">حلزون بريد بصاروخ على طرق فضائية بتلف وتتقلب. 4 كواكب و40 مرحلة، وفي آخر كل كوكب زعيم: ملك الديدان، وملكة الجليد، وعملاق الكثبان، وبارون اللافا. وتحدي جديد كل يوم. اللعبة بالعربي والإنجليزي، وقريبًا على Google Play.</p>
   </section>
 
   <section id="test">
