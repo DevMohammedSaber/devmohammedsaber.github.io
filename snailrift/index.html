@@ -57,7 +57,8 @@
   .card p { margin:0; color:var(--muted); }
   .shots { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
   .shots img { width:100%; height:auto; border-radius:18px; border:1px solid var(--line); box-shadow:0 18px 40px #0007; }
-  @media (max-width:760px){ .shots { grid-template-columns:repeat(5,60%); gap:12px; overflow-x:auto; scroll-snap-type:x proximity; margin:0 -20px; padding:0 20px 14px; } .shots img { scroll-snap-align:center; box-shadow:none; } nav .links { display:none; } }
+  .shots.posters { grid-template-columns:repeat(4,1fr); margin-bottom:16px; }
+  @media (max-width:760px){ .shots, .shots.posters { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:60%; gap:12px; overflow-x:auto; scroll-snap-type:x proximity; margin:0 -20px; padding:0 20px 14px; } .shots img { scroll-snap-align:center; box-shadow:none; } nav .links { display:none; } }
   .planets { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
   .card.planet h3 { color:var(--c); }
   .card .boss { margin-top:12px; color:var(--text); }
@@ -130,6 +131,17 @@
   </section>
   <section id="screens">
     <h2>Gallery</h2>
+    <div class="shots posters" tabindex="0" role="group" aria-label="Game posters">
+      <img src="assets/poster-en-1.jpg" alt="Ride the loops: the rocket snail in front of an icy loop" width="640" height="1138" loading="lazy">
+      <img src="assets/poster-en-2.jpg" alt="Fight 4 giant bosses: the king, the ice queen, the dune titan and the lava baron" width="640" height="1138" loading="lazy">
+      <img src="assets/poster-en-3.jpg" alt="Choose your snail: five snails, from a pilot to a dragon" width="640" height="1138" loading="lazy">
+      <img src="assets/poster-en-4.jpg" alt="Catch the thief: a masked snail runs off with a sack of parcels" width="640" height="1138" loading="lazy">
+      <img src="assets/poster-en-5.jpg" alt="Dodge the lava: the dragon snail breathes fire beside a lava fountain" width="640" height="1138" loading="lazy">
+      <img src="assets/poster-en-6.jpg" alt="Upgrade every weapon: three weapon cards from the shop" width="640" height="1138" loading="lazy">
+      <img src="assets/poster-en-7.jpg" alt="Shoot and race: two snails racing through the sunset canyon" width="640" height="1138" loading="lazy">
+      <img src="assets/poster-en-8.jpg" alt="4 planets, 40 stages: ice, desert, lava and neon planets" width="640" height="1138" loading="lazy">
+    </div>
+    <p style="text-align:center;opacity:.75;font-size:15px;margin:4px 0 26px">Posters show the new snails and the parcel thief, coming in the next update.</p>
     <div class="shots" tabindex="0" role="group" aria-label="Gallery pictures">
       <img src="assets/planet-neon-loop.jpg" alt="Climbing a giant loop in Neon Nebula with both blasters firing" width="765" height="1360" loading="lazy">
       <img src="assets/planet-neon-twist.jpg" alt="A corkscrew road twists over the neon city" width="765" height="1360" loading="lazy">
